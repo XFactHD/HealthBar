@@ -30,7 +30,7 @@ public final class HeartColorCache implements PreparableReloadListener {
                 .get(AtlasIds.GUI)
                 .thenApplyAsync(HeartColorCache::prepare, asyncExecutor)
                 .thenCompose(barrier::wait)
-                .thenAcceptAsync(this::apply);
+                .thenAcceptAsync(this::apply, syncExecutor);
     }
 
     private static Map<Hud.HeartType, HeartColor> prepare(SpriteLoader.Preparations guiAtlas) {

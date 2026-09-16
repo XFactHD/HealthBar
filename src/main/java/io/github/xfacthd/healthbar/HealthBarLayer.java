@@ -64,10 +64,10 @@ public final class HealthBarLayer implements GuiLayer {
         int tickCount = hud.getGuiTicks();
         boolean blink = healthBlinkTime > tickCount && (healthBlinkTime - tickCount) / 3L % 2L == 1L;
         long timeMillis = Util.getMillis();
-        if (currHealth < lastHealth && player.invulnerableTime > 0) {
+        if (currHealth < lastHealth && player.damageCooldownTime > 0) {
             lastHealthTime = timeMillis;
             healthBlinkTime = tickCount + 20;
-        } else if (currHealth > lastHealth && player.invulnerableTime > 0) {
+        } else if (currHealth > lastHealth && player.damageCooldownTime > 0) {
             lastHealthTime = timeMillis;
             healthBlinkTime = tickCount + 10;
         }

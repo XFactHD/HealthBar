@@ -6,7 +6,7 @@ issueTrackerURL="https://www.github.com/xfacthd/healthbar"
     version="${mod_version}"
     displayName="HealthBar"
     displayURL="https://www.curseforge.com/minecraft/mc-mods/healthbar"
-    logoFile="logo.png"
+    iconFile="icon.png"
     authors="XFactHD"
     description='''Replaces the vanilla health display with a health bar'''
 
