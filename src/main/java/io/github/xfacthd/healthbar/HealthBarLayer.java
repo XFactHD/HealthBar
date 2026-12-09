@@ -1,11 +1,10 @@
 package io.github.xfacthd.healthbar;
 
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
@@ -42,7 +41,7 @@ public final class HealthBarLayer implements GuiLayer {
     }
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         Hud hud = minecraft.gui.hud;
         Player player = hud.getCameraPlayer();
@@ -52,7 +51,7 @@ public final class HealthBarLayer implements GuiLayer {
 
         double maxPlayerHealth = player.getAttributeValue(Attributes.MAX_HEALTH);
         if ((int) maxPlayerHealth < HealthBar.Config.THRESHOLD.getAsInt()) {
-            vanillaLayer.render(graphics, deltaTracker);
+            vanillaLayer.render(graphics);
             return;
         }
 
@@ -82,7 +81,7 @@ public final class HealthBarLayer implements GuiLayer {
         float maxHealth = Math.max((float) maxPlayerHealth, (float) Math.max(oldHealth, currHealth));
         float healthPercent = (currHealth / maxHealth);
 
-        hud.random.setSeed(tickCount * 312871L);
+        hud.healthExtractionRandom.setSeed(tickCount * 312871L);
         int barX = graphics.guiWidth() / 2 - BAR_OFF_X;
         int barInnerX = barX + 1;
         int barY = graphics.guiHeight() - hud.leftHeight - BAR_HEIGHT_DIFF;
@@ -95,10 +94,10 @@ public final class HealthBarLayer implements GuiLayer {
         Profiler.get().push("health");
 
         graphics.fill(barX, barY, barX + BAR_WIDTH, barY + BAR_HEIGHT, CommonColors.BLACK);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BAR_TEXTURE, BAR_INNER_WIDTH, BAR_INNER_HEIGHT, 0, 0, barInnerX, barInnerY, barWidth, BAR_INNER_HEIGHT, heartColor.normal());
+        graphics.blitSprite(GuiPipeline.TEXTURED, BAR_TEXTURE, BAR_INNER_WIDTH, BAR_INNER_HEIGHT, 0, 0, barInnerX, barInnerY, barWidth, BAR_INNER_HEIGHT, heartColor.normal());
         if (blink) {
             graphics.outline(barX, barY, BAR_WIDTH, BAR_HEIGHT, CommonColors.WHITE);
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BAR_TEXTURE, BAR_INNER_WIDTH, BAR_INNER_HEIGHT, 0, 0, barInnerX + barWidth, barInnerY, BAR_INNER_WIDTH - barWidth, BAR_INNER_HEIGHT, heartColor.blink());
+            graphics.blitSprite(GuiPipeline.TEXTURED, BAR_TEXTURE, BAR_INNER_WIDTH, BAR_INNER_HEIGHT, 0, 0, barInnerX + barWidth, barInnerY, BAR_INNER_WIDTH - barWidth, BAR_INNER_HEIGHT, heartColor.blink());
         } else if (critical && (tickCount / 3) % 2 == 0) {
             graphics.outline(barX, barY, BAR_WIDTH, BAR_HEIGHT, CommonColors.RED);
         }
@@ -106,15 +105,15 @@ public final class HealthBarLayer implements GuiLayer {
             // TODO: this isn't a perfect solution, particularly because the absorption attribute has a 2048 limit while health has 1024
             int absorptionWidth = (int) (BAR_INNER_WIDTH * Math.min(absorption / maxHealth, 1F));
             int color = HeartColorCache.INSTANCE.getHeartColor(Hud.HeartType.ABSORBING).normal();
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BAR_TEXTURE, BAR_INNER_WIDTH, BAR_INNER_HEIGHT, 0, 0, barInnerX, barInnerY, absorptionWidth, BAR_INNER_HEIGHT, color);
+            graphics.blitSprite(GuiPipeline.TEXTURED, BAR_TEXTURE, BAR_INNER_WIDTH, BAR_INNER_HEIGHT, 0, 0, barInnerX, barInnerY, absorptionWidth, BAR_INNER_HEIGHT, color);
         }
         if (player.hasEffect(MobEffects.REGENERATION)) {
-            int ticks = (int)(tickCount + deltaTracker.getGameTimeDeltaPartialTick(true));
+            int ticks = (int)(tickCount + graphics.deltaTracker().getGameTimeDeltaPartialTick(true));
             int offset = (ticks % (BAR_WIDTH + REGEN_H_BLANK)) - 1;
             if (offset < barWidth) {
                 int minX = barInnerX + offset;
                 graphics.enableScissor(barInnerX, barInnerY, barInnerX + barWidth, barInnerY + BAR_INNER_HEIGHT);
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, REGEN_TEXTURE, 3, BAR_INNER_HEIGHT, 0, 0, minX, barInnerY, 3, BAR_INNER_HEIGHT);
+                graphics.blitSprite(GuiPipeline.TEXTURED, REGEN_TEXTURE, 3, BAR_INNER_HEIGHT, 0, 0, minX, barInnerY, 3, BAR_INNER_HEIGHT);
                 graphics.disableScissor();
             }
         }

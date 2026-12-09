@@ -24,6 +24,8 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 neoForge {
     version = project.neo_version
 
+    validateAccessTransformers = true
+
     runs {
         configureEach {
             systemProperty('terminal.ansi', 'true')
@@ -89,7 +91,7 @@ publishing {
     }
     repositories {
         maven {
-            url "file://${project.projectDir}/repo"
+            url = "file://${project.projectDir}/repo"
         }
     }
 }
