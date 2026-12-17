@@ -7,10 +7,10 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 @Mod(value = HealthBar.MOD_ID, dist = Dist.CLIENT)
@@ -30,8 +30,8 @@ public final class HealthBar {
         return Identifier.fromNamespaceAndPath(MOD_ID, path);
     }
 
-    private static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
-        event.wrapLayer(VanillaGuiLayers.PLAYER_HEALTH, HealthBarLayer::new);
+    private static void onRegisterGuiLayers(RegisterHudLayersEvent event) {
+        event.wrapLayer(VanillaHudLayers.PLAYER_HEALTH, HealthBarLayer::new);
     }
 
     private static void onAddReloadListeners(AddClientReloadListenersEvent event) {

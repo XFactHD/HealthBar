@@ -13,12 +13,12 @@ import net.minecraft.util.profiling.Profiler;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
 import java.util.Objects;
 
 // TODO: find a way to indicate hardcore mode
-public final class HealthBarLayer implements GuiLayer {
+public final class HealthBarLayer implements HudLayer {
     private static final Identifier BAR_TEXTURE = HealthBar.id("health_bar");
     private static final Identifier REGEN_TEXTURE = HealthBar.id("regen_cursor");
     private static final int BAR_WIDTH = 81;
@@ -30,13 +30,13 @@ public final class HealthBarLayer implements GuiLayer {
     private static final int BAR_OFF_X = 91;
     private static final int REGEN_H_BLANK = 5;
 
-    private final GuiLayer vanillaLayer;
+    private final HudLayer vanillaLayer;
     private int lastHealth;
     private int displayHealth;
     private long lastHealthTime;
     private long healthBlinkTime;
 
-    public HealthBarLayer(GuiLayer vanillaLayer) {
+    public HealthBarLayer(HudLayer vanillaLayer) {
         this.vanillaLayer = vanillaLayer;
     }
 
